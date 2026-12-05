@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Digital Dictionary: manage and search word definitions with F#">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#4338ca"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="1090" cy="40" r="130" fill="#ffffff" opacity="0.06"/>
+  <circle cx="990" cy="300" r="90" fill="#ffffff" opacity="0.06"/>
+
+  <!-- open book -->
+  <g transform="translate(80 82)">
+    <path d="M0 20 Q50 0 90 25 L90 155 Q50 130 0 148 Z" fill="#fef3c7"/>
+    <path d="M180 20 Q130 0 90 25 L90 155 Q130 130 180 148 Z" fill="#fde68a"/>
+    <g stroke="#b45309" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M18 48 Q45 40 72 52"/>
+      <path d="M18 74 Q45 66 72 78"/>
+      <path d="M18 100 Q45 92 72 104"/>
+      <path d="M108 52 Q135 40 162 48"/>
+      <path d="M108 78 Q135 66 162 74"/>
+      <path d="M108 104 Q135 92 162 100"/>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="320" y="132" font-size="68" font-weight="700" fill="#ffffff">Digital Dictionary</text>
+    <text x="322" y="182" font-size="28" fill="#c7d2fe">Manage and search word definitions with F#</text>
+
+    <g font-size="21" font-weight="600" text-anchor="middle">
+      <rect x="322" y="214" width="260" height="46" rx="23" fill="#f59e0b"/>
+      <text x="452" y="244" fill="#1f2937">Add · Update · Delete</text>
+      <rect x="598" y="214" width="130" height="46" rx="23" fill="#38bdf8"/>
+      <text x="663" y="244" fill="#0c2340">Search</text>
+      <rect x="744" y="214" width="170" height="46" rx="23" fill="#34d399"/>
+      <text x="829" y="244" fill="#064e3b">Save · Load</text>
+    </g>
+  </g>
+</svg>
