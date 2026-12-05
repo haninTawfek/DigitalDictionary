@@ -1,6 +1,6 @@
 namespace DigitalDictionary
 
-/// Member 2: add, update, delete.
+/// Member 2: add, update
 [<RequireQualifiedAccess>]
 module WordManagement =
 
@@ -16,8 +16,21 @@ module WordManagement =
         : Result<WordDictionary, DictionaryError> =
         failwith "TODO: member 2"
 
+    /// Member 3: Valid, Delete 
+
+    /// Valid function for EXISTING word, use in Add,Update and Delete 
+    let valid (word: string) (dict: WordDictionary)
+    : Result<unit, DictionaryError> =
+
+    if WordDictionary.contains word dict then
+        Ok ()
+    else
+        Error (WordNotFound word)  
+
     /// Deletes an EXISTING word. If missing: Error (WordNotFound word).
     /// Hint: WordDictionary.contains, then WordDictionary.remove
     let delete (word: string) (dict: WordDictionary)
-        : Result<WordDictionary, DictionaryError> =
-        failwith "TODO: member 2"
+    : Result<WordDictionary, DictionaryError> =
+
+    valid word dict
+    |> Result.map (fun () -> WordDictionary.remove word dict)
