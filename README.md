@@ -29,9 +29,9 @@
 | 🗂️ | **Word storage** | Words and definitions stored in an F# `Map` | ✅ Done |
 | ➕ | **Add** | Add a new word, rejecting duplicates | 🚧 In progress |
 | ✏️ | **Update** | Change the definition of an existing word | 🚧 In progress |
-| 🗑️ | **Delete** | Remove a word | 🚧 In progress |
-| 🔍 | **Search** | Case-insensitive search by word or partial keyword | 🚧 In progress |
-| 💾 | **Save / Load** | Save the dictionary to a JSON file and reload it | 🚧 In progress |
+| 🗑️ | **Delete** | Remove a word | ✅ Done |
+| 🔍 | **Search** | Case-insensitive search by word or partial keyword | ✅ Done |
+| 💾 | **Save / Load** | Save the dictionary to a JSON file and reload it | ✅ Done |
 | 🖥️ | **Console menu** | Interactive menu that connects all features | 🚧 In progress |
 
 ---
@@ -243,9 +243,9 @@ DigitalDictionary/
 | Member | Responsibility | File | Status |
 |---|---|---|:-:|
 | **1** · [@haninTawfek](https://github.com/haninTawfek) | F# Map & core model | `DictionaryCore.fs` | ✅ |
-| **2** · _add name_ | Word management | `WordManagement.fs` | 🚧 |
-| **3** · _add name_ | Search | `Search.fs` | 🚧 |
-| **4** · _add name_ | Save and load | `Storage.fs` | 🚧 |
+| **2** · safwa | Word management | `WordManagement.fs` | 🚧 |
+| **3** ·shahd | Search | `Search.fs` | 🚧 |
+| **4** · omar | Save and load | `Storage.fs` | 🚧 |
 | **5** · _add name_ | Console menu and integration | `Program.fs` | 🚧 |
 
 ---
