@@ -4,17 +4,23 @@ namespace DigitalDictionary
 [<RequireQualifiedAccess>]
 module WordManagement =
 
-    /// Adds a NEW word. If it already exists: Error (WordAlreadyExists word).
-    /// Hint: WordDictionary.contains, then WordDictionary.put
+    /// Adds a new word, rejecting duplicates.
     let add (word: string) (definition: string) (dict: WordDictionary)
         : Result<WordDictionary, DictionaryError> =
-        failwith "TODO: member 2"
+        if WordDictionary.contains word dict then
+            Error (WordAlreadyExists word)
+        else
+            WordDictionary.put word definition dict
 
-    /// Changes the definition of an EXISTING word. If missing: Error (WordNotFound word).
-    /// Hint: WordDictionary.contains, then WordDictionary.put
+    /// Updates an existing word's definition.
     let update (word: string) (definition: string) (dict: WordDictionary)
         : Result<WordDictionary, DictionaryError> =
-        failwith "TODO: member 2"
+        if System.String.IsNullOrWhiteSpace word then
+            Error EmptyWord
+        elif not (WordDictionary.contains word dict) then
+            Error (WordNotFound word)
+        else
+            WordDictionary.put word definition dict
 
     /// Member 3: Valid, Delete 
 
