@@ -1,17 +1,81 @@
-namespace DigitalDictionary
+//0x3omar tested by me ;)
+module JsonStorage
 
-/// Member 4: save to a JSON file and load it back.
-[<RequireQualifiedAccess>]
-module Storage =
+open System
+open System.IO
+open System.Text.Json
+open System.Collections.Generic
 
-    /// Saves all entries. Return Error with a message instead of throwing.
-    /// Hint: WordDictionary.toList, List.toArray, System.Text.Json.JsonSerializer.Serialize,
-    ///       System.IO.File.WriteAllText
-    let save (path: string) (dict: WordDictionary) : Result<unit, string> =
-        failwith "TODO: member 4"
+let private jsonOptions =
+    JsonSerializerOptions(WriteIndented = true)
 
-    /// Loads a saved file. Handle a missing or broken file.
-    /// Hint: System.IO.File.ReadAllText, JsonSerializer.Deserialize<Entry[]>,
-    ///       WordDictionary.ofSeq, Result.mapError
-    let load (path: string) : Result<WordDictionary, string> =
-        failwith "TODO: member 4"
+let private mapToDictionary
+    (dictionary: Map<string, string>) =
+
+    let result = Dictionary<string, string>()
+
+    dictionary
+    |> Map.iter (fun word definition ->
+        result.Add(word, definition)
+    )
+
+    result
+
+// Save dictionary to JSON file
+let saveDictionary
+    (filePath: string)
+    (dictionary: Map<string, string>)
+    : Result<unit, string> =
+
+    try
+        let data = mapToDictionary dictionary
+
+        let json =
+            JsonSerializer.Serialize(data, jsonOptions)
+
+        let fullPath = Path.GetFullPath(filePath)
+        let directory = Path.GetDirectoryName(fullPath)
+
+        Directory.CreateDirectory(directory) |> ignore
+
+        File.WriteAllText(fullPath, json)
+
+        Ok ()
+
+    with ex ->
+        Error ex.Message
+
+// Load dictionary from JSON file
+let loadDictionary
+    (filePath: string)
+    : Result<Map<string, string>, string> =
+
+    try
+        let fullPath = Path.GetFullPath(filePath)
+
+        if not (File.Exists(fullPath)) then
+            Ok Map.empty
+
+        else
+            let json = File.ReadAllText(fullPath)
+
+            let data =
+                JsonSerializer.Deserialize<Dictionary<string, string>>(
+                    json
+                )
+
+            if isNull data then
+                Error "Invalid dictionary data"
+
+            else
+                let dictionary =
+                    data
+                    |> Seq.map (fun entry ->
+                        entry.Key, entry.Value
+                    )
+                    |> Map.ofSeq
+
+                Ok dictionary
+
+    with ex ->
+        Error ex.Message

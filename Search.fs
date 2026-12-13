@@ -1,15 +1,19 @@
 namespace DigitalDictionary
 
-/// Member 3: case-insensitive search.
 [<RequireQualifiedAccess>]
 module Search =
 
-    /// Exact word search.
-    /// Hint: WordDictionary.tryFind
+   
     let byWord (word: string) (dict: WordDictionary) : Entry option =
-        failwith "TODO: member 3"
+        WordDictionary.tryFind word dict
 
-    /// All entries whose word contains the keyword. An empty keyword returns [].
-    /// Hint: WordDictionary.toList, List.filter, WordDictionary.normalize, String.Contains
+
     let byKeyword (keyword: string) (dict: WordDictionary) : Entry list =
-        failwith "TODO: member 3"
+        let cleanKeyword = WordDictionary.normalize keyword
+        if cleanKeyword = "" then
+            []
+        else
+            dict
+            |> WordDictionary.toList
+            |> List.filter (fun entry ->
+                (WordDictionary.normalize entry.Word).Contains(cleanKeyword))
