@@ -9,6 +9,7 @@
   <!-- The GUI reuses the working project files. Nothing is copied or changed. -->
   <ItemGroup>
     <Compile Include="..\DictionaryCore.fs" Link="DictionaryCore.fs" />
+    <Compile Include="..\WordManagement.fs" Link="WordManagement.fs" />
     <Compile Include="..\Search.fs" Link="Search.fs" />
     <Compile Include="..\Storage.fs" Link="Storage.fs" />
     <Compile Include="Gui.fs" />
